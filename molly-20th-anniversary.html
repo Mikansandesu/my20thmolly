@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOLLY 20周年 - 与她的20载</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+        
+        * {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        .gradient-primary {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .bg-pattern {
+            background-image: radial-gradient(#4ECDC4 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(255, 107, 107, 0); }
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .nav-active {
+            color: #FF6B6B !important;
+            border-bottom: 2px solid #FF6B6B;
+        }
+        
+        .game-screen {
+            display: none;
+        }
+        
+        .game-screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-backdrop {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .animate-zoom-in {
+            animation: zoomIn 0.3s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* 视差滚动效果 */
+        .parallax-section {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* 入场动画 */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 左滑入场 */
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* 右滑入场 */
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* 渐变背景动画 */
+        .animate-gradient-bg {
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 缩放入场 */
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s ease-out;
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* 卡片悬浮增强 */
+        .card-enhanced {
+            transition: all 0.4s ease-out;
+        }
+
+        .card-enhanced:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        /* 动态背景 - 左右滚动 */
+        .bg-moving {
+            animation: bgLeftRight 20s linear infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes bgLeftRight {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* 渐变背景流动 - 左右 */
+        .animate-gradient-bg {
+            background-size: 200% 100%;
+            animation: gradientLeftRight 15s ease-in-out infinite;
+        }
+
+        @keyframes gradientLeftRight {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* 浮动装饰元素 */
+        .floating-decoration {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.25;
+        }
+
+        .float-1 {
+            animation: floatRandom1 8s ease-in-out infinite;
+        }
+
+        .float-2 {
+            animation: floatRandom2 10s ease-in-out infinite;
+        }
+
+        .float-3 {
+            animation: floatRandom3 12s ease-in-out infinite;
+        }
+
+        @keyframes floatRandom1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -30px) rotate(90deg); }
+            50% { transform: translate(-10px, 20px) rotate(180deg); }
+            75% { transform: translate(30px, 10px) rotate(270deg); }
+        }
+
+        @keyframes floatRandom2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-40px, -20px) scale(1.1); }
+            66% { transform: translate(15px, 35px) scale(0.9); }
+        }
+
+        @keyframes floatRandom3 {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            20% { transform: translateY(-40px) translateX(25px); }
+            40% { transform: translateY(20px) translateX(-30px); }
+            60% { transform: translateY(-30px) translateX(15px); }
+            80% { transform: translateY(35px) translateX(-20px); }
+        }
+
+        /* 星光闪烁效果 */
+        .star-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.5); }
+        }
+            </style>
+</head>
+<body class="bg-gray-50 scroll-smooth">
+    <!-- 开屏页 -->
+    <div id="splash" class="fixed inset-0 z-50 gradient-primary flex flex-col items-center justify-center bg-moving">
+        <!-- 星光背景 -->
+        <div class="star-bg">
+            <div class="star" style="top:10%; left:20%; animation-delay:0s;"></div>
+            <div class="star" style="top:15%; left:40%; animation-delay:0.5s;"></div>
+            <div class="star" style="top:20%; left:60%; animation-delay:1s;"></div>
+            <div class="star" style="top:25%; left:80%; animation-delay:1.5s;"></div>
+            <div class="star" style="top:30%; left:10%; animation-delay:2s;"></div>
+            <div class="star" style="top:40%; left:30%; animation-delay:0.3s;"></div>
+            <div class="star" style="top:50%; left:50%; animation-delay:0.8s;"></div>
+            <div class="star" style="top:60%; left:70%; animation-delay:1.3s;"></div>
+            <div class="star" style="top:70%; left:90%; animation-delay:1.8s;"></div>
+            <div class="star" style="top:80%; left:15%; animation-delay:2.2s;"></div>
+            <div class="star" style="top:85%; left:35%; animation-delay:2.7s;"></div>
+            <div class="star" style="top:90%; left:55%; animation-delay:0.7s;"></div>
+            <div class="star" style="top:65%; left:75%; animation-delay:1.2s;"></div>
+            <div class="star" style="top:55%; left:85%; animation-delay:1.7s;"></div>
+            <div class="star" style="top:35%; left:5%; animation-delay:2.5s;"></div>
+        </div>
+        <div class="text-center text-white">
+            <img src="image/大头.jpg" alt="MOLLY" class="w-32 h-32 mx-auto mb-6 rounded-full shadow-2xl float-animation object-cover">
+            <h1 class="text-4xl md:text-6xl font-black mb-3">MOLLY 20th</h1>
+            <p class="text-xl mb-8 opacity-90">与她的20载</p>
+            <button id="enterBtn" class="bg-white text-gray-800 px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 pulse-btn">
+                开始探索
+                <i class="fa fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 背景音乐控制 -->
+    <div id="bgmControl" class="fixed bottom-6 right-6 z-40 bg-white p-4 rounded-full shadow-lg cursor-pointer hover:scale-110 transition-all">
+        <i id="bgmIcon" class="fa fa-music text-pink-500 text-2xl"></i>
+    </div>
+    <audio id="bgm" loop>
+        <source src="image/1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-30 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img src="image/大头.jpg" alt="Logo" class="w-10 h-10 rounded-full object-cover">
+                    <span class="text-2xl font-black gradient-text">MOLLY 20th</span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link font-medium text-gray-700 hover:text-pink-500 transition-colors pb-1">首页</a>
+                    <a href="#story" class="nav-link font-medium text-gray-700 hover:text-pink-500 transition-colors pb-1">成长历程</a>
+                    <a href="#products" class="nav-link font-medium text-gray-700 hover:text-pink-500 transition-colors pb-1">限定产品</a>
+                    <a href="#interactive" class="nav-link font-medium text-gray-700 hover:text-pink-500 transition-colors pb-1">互动专区</a>
+                    <a href="#contact" class="nav-link font-medium text-gray-700 hover:text-pink-500 transition-colors pb-1">联系我们</a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700 text-2xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页 Hero -->
+    <section id="home" class="min-h-screen flex items-center relative pt-20 overflow-hidden bg-moving" style="background: url('image/2.jpg') center/cover no-repeat;">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-gray-50"></div>
+        
+        <!-- 浮动装饰元素 -->
+        <div class="floating-decoration float-1" style="top:15%; left:5%; font-size:60px; color:white;">⭐</div>
+        <div class="floating-decoration float-2" style="top:25%; right:10%; font-size:40px; color:white;">✨</div>
+        <div class="floating-decoration float-3" style="bottom:30%; left:8%; font-size:50px; color:white;">🎀</div>
+        <div class="floating-decoration float-1" style="bottom:20%; right:15%; font-size:45px; color:white;">💫</div>
+        
+        <div class="max-w-6xl mx-auto px-6 py-12 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="text-white slide-in-left">
+                    <p class="text-pink-300 font-semibold mb-4 text-lg">2006 - 2026</p>
+                    <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                        MOLLY<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-teal-400">与她的20载</span>
+                    </h1>
+                    <p class="text-xl text-gray-200 mb-8 leading-relaxed">
+                        从2006年的经典小画家，到今天的全球偶像，MOLLY陪伴我们走过了20年的美好时光。
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#products" class="gradient-primary px-8 py-4 rounded-full font-bold text-white shadow-lg hover:shadow-xl transition-all">
+                            探索限定产品
+                            <i class="fa fa-shopping-bag ml-2"></i>
+                        </a>
+                        <a href="https://www.popmart.com" target="_blank" class="bg-white/20 backdrop-blur-sm border border-white/30 px-8 py-4 rounded-full font-bold text-white hover:bg-white/30 transition-all">
+                            进入官网
+                            <i class="fa fa-external-link ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center slide-in-right">
+                    <div class="relative">
+                        <div class="absolute inset-0 gradient-primary rounded-full blur-3xl opacity-40"></div>
+                        <img src="image/大头.jpg" alt="MOLLY" class="relative w-72 h-72 md:w-96 md:h-96 object-cover rounded-full shadow-2xl float-animation border-8 border-white">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white/70 animate-bounce">
+            <i class="fa fa-chevron-down text-3xl"></i>
+        </div>
+    </section>
+
+    <!-- 成长历程 -->
+    <section id="story" class="py-20 bg-pattern relative overflow-hidden">
+        <!-- 渐变背景动效 -->
+        <div class="absolute inset-0 bg-gradient-to-br from-pink-50/50 via-teal-50/50 to-pink-50/50 animate-gradient-bg pointer-events-none"></div>
+        
+        <!-- 浮动装饰元素 -->
+        <div class="floating-decoration float-2" style="top:5%; left:2%; font-size:40px; color:#FF6B6B;">🎨</div>
+        <div class="floating-decoration float-3" style="top:8%; right:3%; font-size:35px; color:#4ECDC4;">⭐</div>
+        <div class="floating-decoration float-1" style="bottom:10%; left:4%; font-size:45px; color:#FF6B6B;">🌈</div>
+        <div class="floating-decoration float-2" style="bottom:15%; right:2%; font-size:38px; color:#4ECDC4;">🎀</div>
+        
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 animate-on-scroll">
+                <p class="text-pink-500 font-semibold mb-3">2006 - 2026</p>
+                <h2 class="text-4xl md:text-5xl font-black text-gray-800 mb-4">MOLLY的成长历程</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">20年的时光，MOLLY从一个简单的形象成长为全球知名的IP</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <!-- 2006 -->
+                <div class="card-enhanced bg-white rounded-2xl p-6 shadow-lg text-center scale-in" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white font-black text-xl">06</span>
+                    </div>
+                    <div class="h-40 mb-4 flex items-center justify-center bg-gray-50 rounded-xl">
+                        <img src="image/小画家.jpg" alt="小画家" class="max-h-full p-3 object-contain">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">经典小画家</h3>
+                    <p class="text-sm text-gray-600">灵感来源于公益绘画活动上的小女孩</p>
+                </div>
+                
+                <!-- 2007 -->
+                <div class="card-enhanced bg-white rounded-2xl p-6 shadow-lg text-center scale-in" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white font-black text-xl">07</span>
+                    </div>
+                    <div class="h-40 mb-4 flex items-center justify-center bg-gray-50 rounded-xl">
+                        <img src="image/皇族.jpg" alt="皇族" class="max-h-full p-3 object-contain">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">ROYAL MOLLY</h3>
+                    <p class="text-sm text-gray-600">童心王国的守护者形象诞生</p>
+                </div>
+                
+                <!-- 2014 -->
+                <div class="card-enhanced bg-white rounded-2xl p-6 shadow-lg text-center scale-in" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white font-black text-xl">14</span>
+                    </div>
+                    <div class="h-40 mb-4 flex items-center justify-center bg-gray-50 rounded-xl">
+                        <img src="image/太空MOLLY.jpg" alt="太空" class="max-h-full p-3 object-contain">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">SPACE MOLLY</h3>
+                    <p class="text-sm text-gray-600">怀揣勇气、好奇心与想象力探索宇宙</p>
+                </div>
+                
+                <!-- 2024 -->
+                <div class="card-enhanced bg-white rounded-2xl p-6 shadow-lg text-center scale-in" style="transition-delay: 0.4s;">
+                    <div class="w-16 h-16 gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white font-black text-xl">24</span>
+                    </div>
+                    <div class="h-40 mb-4 flex items-center justify-center bg-gray-50 rounded-xl">
+                        <img src="image/幼童.jpg" alt="幼童" class="max-h-full p-3 object-contain">
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800 mb-2">Baby MOLLY</h3>
+                    <p class="text-sm text-gray-600">3岁的Baby MOLLY纯真可爱</p>
+                </div>
+                
+                <!-- 2026 -->
+                <div class="card-enhanced bg-gradient-to-br from-pink-500 to-teal-400 rounded-2xl p-6 shadow-lg text-center scale-in" style="transition-delay: 0.5s;">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="gradient-text font-black text-xl">26</span>
+                    </div>
+                    <div class="h-40 mb-4 flex items-center justify-center bg-white/20 rounded-xl">
+                        <img src="image/20th1.jpg" alt="20周年" class="max-h-full p-3 object-contain">
+                    </div>
+                    <h3 class="font-bold text-lg text-white mb-2">20周年纪念版</h3>
+                    <p class="text-sm text-white/90">特别纪念，致敬20年陪伴</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 限定产品 -->
+    <section id="products" class="py-20 bg-white relative overflow-hidden">
+        <!-- 浮动装饰元素 -->
+        <div class="floating-decoration float-1" style="top:8%; left:2%; font-size:42px; color:#FF6B6B;">🎁</div>
+        <div class="floating-decoration float-2" style="top:12%; right:3%; font-size:38px; color:#4ECDC4;">💝</div>
+        <div class="floating-decoration float-3" style="bottom:8%; left:4%; font-size:40px; color:#FF6B6B;">🎀</div>
+        <div class="floating-decoration float-1" style="bottom:12%; right:2%; font-size:36px; color:#4ECDC4;">⭐</div>
+        
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 animate-on-scroll">
+                <p class="text-pink-500 font-semibold mb-3">LIMITED EDITION</p>
+                <h2 class="text-4xl md:text-5xl font-black text-gray-800 mb-4">20周年限定产品</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">特别为20周年设计的限定产品，收藏美好回忆</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 产品1 -->
+                <div class="card-enhanced bg-gray-50 rounded-2xl overflow-hidden shadow-lg slide-in-left" style="transition-delay: 0.1s;">
+                    <div class="relative">
+                        <div class="h-64 flex items-center justify-center bg-gradient-to-br from-pink-50 to-teal-50">
+                            <img src="20th/4.jpg" alt="产品" class="max-h-full p-6 object-contain">
+                        </div>
+                        <span class="absolute top-4 right-4 bg-gradient-to-r from-pink-500 to-teal-400 text-white px-3 py-1 rounded-full text-xs font-bold">限量</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">MOLLY 沿途的风景 20周年系列手办盲盒</h3>
+                        <p class="text-gray-600 text-sm mb-4">20周年特别设计，收藏美好</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black gradient-text">¥129</span>
+                            <button class="gradient-primary px-6 py-2.5 rounded-full text-white font-semibold text-sm hover:opacity-90 transition-all" onclick="window.open('https://detail.tmall.com/item.htm?abbucket=4&id=1003813446396', '_blank')">
+                                <i class="fa fa-shopping-cart mr-2"></i>立即购买
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品2 -->
+                <div class="card-enhanced bg-gray-50 rounded-2xl overflow-hidden shadow-lg scale-in" style="transition-delay: 0.2s;">
+                    <div class="relative">
+                        <div class="h-64 flex items-center justify-center bg-gradient-to-br from-pink-50 to-teal-50">
+                            <img src="20th/5.jpg" alt="产品" class="max-h-full p-6 object-contain">
+                        </div>
+                        <span class="absolute top-4 right-4 bg-gradient-to-r from-pink-500 to-teal-400 text-white px-3 py-1 rounded-full text-xs font-bold">限量</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">MOLLY 20周年可动人偶手办盲盒</h3>
+                        <p class="text-gray-600 text-sm mb-4">经典形象，可动设计</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black gradient-text">¥69</span>
+                            <button class="gradient-primary px-6 py-2.5 rounded-full text-white font-semibold text-sm hover:opacity-90 transition-all" onclick="window.open('https://detail.tmall.com/item.htm?id=1019288996879', '_blank')">
+                                <i class="fa fa-shopping-cart mr-2"></i>立即购买
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品3 -->
+                <div class="card-enhanced bg-gray-50 rounded-2xl overflow-hidden shadow-lg slide-in-right" style="transition-delay: 0.3s;">
+                    <div class="relative">
+                        <div class="h-64 flex items-center justify-center bg-gradient-to-br from-pink-50 to-teal-50">
+                            <img src="20th/3.jpg" alt="产品" class="max-h-full p-6 object-contain">
+                        </div>
+                        <span class="absolute top-4 right-4 bg-gradient-to-r from-pink-500 to-teal-400 text-white px-3 py-1 rounded-full text-xs font-bold">限量</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">MOLLY 纪念册迷你包盲盒</h3>
+                        <p class="text-gray-600 text-sm mb-4">精致设计，值得收藏</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black gradient-text">¥89</span>
+                            <button class="gradient-primary px-6 py-2.5 rounded-full text-white font-semibold text-sm hover:opacity-90 transition-all" onclick="window.open('https://detail.tmall.com/item.htm?abbucket=4&id=1016991163312', '_blank')">
+                                <i class="fa fa-shopping-cart mr-2"></i>立即购买
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品4 -->
+                <div class="card-enhanced bg-gray-50 rounded-2xl overflow-hidden shadow-lg slide-in-left" style="transition-delay: 0.4s;">
+                    <div class="relative">
+                        <div class="h-64 flex items-center justify-center bg-gradient-to-br from-pink-50 to-teal-50">
+                            <img src="20th/6.jpg" alt="产品" class="max-h-full p-6 object-contain">
+                        </div>
+                        <span class="absolute top-4 right-4 bg-gradient-to-r from-pink-500 to-teal-400 text-white px-3 py-1 rounded-full text-xs font-bold">限量</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">Baby MOLLY搪胶毛绒挂饰</h3>
+                        <p class="text-gray-600 text-sm mb-4">可爱形象，随身陪伴</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black gradient-text">¥59</span>
+                            <button class="gradient-primary px-6 py-2.5 rounded-full text-white font-semibold text-sm hover:opacity-90 transition-all" onclick="window.open('https://detail.tmall.com/item.htm?id=1026672588039', '_blank')">
+                                <i class="fa fa-shopping-cart mr-2"></i>立即购买
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品5 -->
+                <div class="card-enhanced bg-gray-50 rounded-2xl overflow-hidden shadow-lg scale-in" style="transition-delay: 0.5s;">
+                    <div class="relative">
+                        <div class="h-64 flex items-center justify-center bg-gradient-to-br from-pink-50 to-teal-50">
+                            <img src="20th/1.jpg" alt="产品" class="max-h-full p-6 object-contain">
+                        </div>
+                        <span class="absolute top-4 right-4 bg-gradient-to-r from-pink-500 to-teal-400 text-white px-3 py-1 rounded-full text-xs font-bold">限量</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">MOLLY 20周年纪念收藏册卡牌</h3>
+                        <p class="text-gray-600 text-sm mb-4">经典回顾，珍藏回忆</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black gradient-text">¥129</span>
+                            <button class="gradient-primary px-6 py-2.5 rounded-full text-white font-semibold text-sm hover:opacity-90 transition-all" onclick="window.open('https://detail.tmall.com/item.htm?abbucket=4&id=1003194931216', '_blank')">
+                                <i class="fa fa-shopping-cart mr-2"></i>立即购买
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 产品6 -->
+                <div class="card-enhanced bg-gray-50 rounded-2xl overflow-hidden shadow-lg slide-in-right" style="transition-delay: 0.6s;">
+                    <div class="relative">
+                        <div class="h-64 flex items-center justify-center bg-gradient-to-br from-pink-50 to-teal-50">
+                            <img src="20th/2.jpg" alt="产品" class="max-h-full p-6 object-contain">
+                        </div>
+                        <span class="absolute top-4 right-4 bg-gradient-to-r from-pink-500 to-teal-400 text-white px-3 py-1 rounded-full text-xs font-bold">限量</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl text-gray-800 mb-2">MOLLY × 疯狂动物城联名</h3>
+                        <p class="text-gray-600 text-sm mb-4">梦幻联动，精彩呈现</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-black gradient-text">¥69</span>
+                            <button class="gradient-primary px-6 py-2.5 rounded-full text-white font-semibold text-sm hover:opacity-90 transition-all" onclick="window.open('https://detail.tmall.com/item.htm?abbucket=4&id=962326877193', '_blank')">
+                                <i class="fa fa-shopping-cart mr-2"></i>立即购买
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 互动专区 -->
+    <section id="interactive" class="py-20 bg-pattern relative overflow-hidden" style="background: url('image/森林.jpg') center/cover no-repeat;">
+        <div class="absolute inset-0 bg-white/90 bg-moving"></div>
+        
+        <!-- 浮动装饰元素 -->
+        <div class="floating-decoration float-1" style="top:10%; left:3%; font-size:50px; color:#FF6B6B;">🍀</div>
+        <div class="floating-decoration float-2" style="top:20%; right:5%; font-size:45px; color:#4ECDC4;">🌸</div>
+        <div class="floating-decoration float-3" style="bottom:40%; left:7%; font-size:55px; color:#FF6B6B;">🦋</div>
+        <div class="floating-decoration float-1" style="bottom:25%; right:8%; font-size:40px; color:#4ECDC4;">🍃</div>
+        
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 animate-on-scroll">
+                <p class="text-pink-500 font-semibold mb-3">INTERACTIVE ZONE</p>
+                <h2 class="text-4xl md:text-5xl font-black text-gray-800 mb-4">互动专区</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">参与互动，赢取MOLLY20周年限定周边</p>
+            </div>
+            
+            <!-- 游戏部分 -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 mb-12 animate-on-scroll" style="transition-delay: 0.1s;">
+                <div class="text-center mb-10">
+                    <h3 class="text-3xl font-black text-gray-800 mb-3">🎁 MOLLY时光盲盒</h3>
+                    <p class="text-gray-600">探索MOLLY20年的时光之旅，收集限定碎片，有机会赢取限定周边！</p>
+                </div>
+                
+                <div class="game-container">
+                    <!-- 游戏主界面 -->
+                    <div id="game-main" class="game-screen active">
+                        <div class="grid md:grid-cols-2 gap-10 items-center">
+                            <div class="text-center">
+                                <div class="relative w-64 h-64 mx-auto mb-8 overflow-hidden rounded-3xl shadow-2xl">
+                                    <div class="absolute inset-0 gradient-primary opacity-30"></div>
+                                    <div class="relative h-full flex" id="boxCarousel">
+                                        <img src="boxes/Baby Molly果色添香系列手机挂链.png" class="w-full h-full object-contain flex-shrink-0 p-4">
+                                        <img src="boxes/MOLLY Daily Look系列卡套挂件.png" class="w-full h-full object-contain flex-shrink-0 p-4">
+                                        <img src="boxes/MOLLY20周年纪念收藏册.png" class="w-full h-full object-contain flex-shrink-0 p-4">
+                                        <img src="boxes/Molly积极入冬指南系列MINI包.png" class="w-full h-full object-contain flex-shrink-0 p-4">
+                                        <img src="boxes/耳机Baby Molly喵趣横生系列耳机包.png" class="w-full h-full object-contain flex-shrink-0 p-4">
+                                    </div>
+                                </div>
+                                <button id="drawBtn" class="gradient-primary px-10 py-4 rounded-full text-white font-bold text-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all">
+                                    <i class="fa fa-gift mr-2"></i>立即抽取
+                                </button>
+                                <p class="mt-4 text-gray-500 text-sm">今日剩余: <span id="remainingChances" class="text-pink-500 font-bold">5</span> 次</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-bold text-lg text-gray-800 mb-4">🎁 碎片商店（500个碎片兑换1个）</h4>
+                                <div class="grid grid-cols-1 gap-4 mb-6">
+                                    <div class="bg-gray-50 rounded-xl p-4 flex items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="boxes/Baby Molly果色添香系列手机挂链.png" class="w-14 h-14 object-contain">
+                                            <div>
+                                                <p class="text-sm font-semibold text-gray-800">Baby Molly果色添香</p>
+                                                <p class="text-xs text-gray-600" id="frag0">当前碎片: 0 / 500</p>
+                                                <p class="text-xs text-pink-500" id="stock0">库存: 10 / 10</p>
+                                            </div>
+                                        </div>
+                                        <button id="exchange0" class="bg-gray-300 text-gray-500 px-4 py-2 rounded-full text-xs font-bold cursor-not-allowed">
+                                            碎片不足
+                                        </button>
+                                    </div>
+                                    <div class="bg-gray-50 rounded-xl p-4 flex items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="boxes/MOLLY Daily Look系列卡套挂件.png" class="w-14 h-14 object-contain">
+                                            <div>
+                                                <p class="text-sm font-semibold text-gray-800">MOLLY Daily Look</p>
+                                                <p class="text-xs text-gray-600" id="frag1">当前碎片: 0 / 500</p>
+                                                <p class="text-xs text-pink-500" id="stock1">库存: 10 / 10</p>
+                                            </div>
+                                        </div>
+                                        <button id="exchange1" class="bg-gray-300 text-gray-500 px-4 py-2 rounded-full text-xs font-bold cursor-not-allowed">
+                                            碎片不足
+                                        </button>
+                                    </div>
+                                    <div class="bg-gray-50 rounded-xl p-4 flex items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="boxes/MOLLY20周年纪念收藏册.png" class="w-14 h-14 object-contain">
+                                            <div>
+                                                <p class="text-sm font-semibold text-gray-800">MOLLY20周年收藏册</p>
+                                                <p class="text-xs text-gray-600" id="frag2">当前碎片: 0 / 500</p>
+                                                <p class="text-xs text-pink-500" id="stock2">库存: 10 / 10</p>
+                                            </div>
+                                        </div>
+                                        <button id="exchange2" class="bg-gray-300 text-gray-500 px-4 py-2 rounded-full text-xs font-bold cursor-not-allowed">
+                                            碎片不足
+                                        </button>
+                                    </div>
+                                    <div class="bg-gray-50 rounded-xl p-4 flex items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="boxes/Molly积极入冬指南系列MINI包.png" class="w-14 h-14 object-contain">
+                                            <div>
+                                                <p class="text-sm font-semibold text-gray-800">积极入冬指南MINI包</p>
+                                                <p class="text-xs text-gray-600" id="frag3">当前碎片: 0 / 500</p>
+                                                <p class="text-xs text-pink-500" id="stock3">库存: 10 / 10</p>
+                                            </div>
+                                        </div>
+                                        <button id="exchange3" class="bg-gray-300 text-gray-500 px-4 py-2 rounded-full text-xs font-bold cursor-not-allowed">
+                                            碎片不足
+                                        </button>
+                                    </div>
+                                    <div class="bg-gray-50 rounded-xl p-4 flex items-center justify-between gap-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="boxes/耳机Baby Molly喵趣横生系列耳机包.png" class="w-14 h-14 object-contain">
+                                            <div>
+                                                <p class="text-sm font-semibold text-gray-800">喵趣横生耳机包</p>
+                                                <p class="text-xs text-gray-600" id="frag4">当前碎片: 0 / 500</p>
+                                                <p class="text-xs text-pink-500" id="stock4">库存: 10 / 10</p>
+                                            </div>
+                                        </div>
+                                        <button id="exchange4" class="bg-gray-300 text-gray-500 px-4 py-2 rounded-full text-xs font-bold cursor-not-allowed">
+                                            碎片不足
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex gap-3 flex-wrap">
+                                    <button id="taskBtn" class="bg-gray-100 hover:bg-gray-200 px-5 py-2.5 rounded-full text-gray-700 font-semibold text-sm transition-all cursor-pointer">
+                                        <i class="fa fa-list mr-2"></i>任务中心
+                                    </button>
+                                    <button id="ruleBtn" class="bg-gray-100 hover:bg-gray-200 px-5 py-2.5 rounded-full text-gray-700 font-semibold text-sm transition-all cursor-pointer">
+                                        <i class="fa fa-info-circle mr-2"></i>活动规则
+                                    </button>
+                                    <button id="exchangeFormBtn" class="gradient-primary text-white px-5 py-2.5 rounded-full font-semibold text-sm transition-all cursor-pointer hover:opacity-90">
+                                        <i class="fa fa-gift mr-2"></i>实物兑换
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 结果弹窗 -->
+                    <div id="game-result" class="game-screen">
+                        <div class="text-center py-8">
+                            <div id="resultContainer" class="w-32 h-32 mx-auto mb-6 gradient-primary rounded-3xl flex items-center justify-center float-animation">
+                                <img id="resultImage" src="boxes/Baby Molly果色添香系列手机挂链.png" class="w-24 h-24 object-contain">
+                            </div>
+                            <h3 id="resultTitle" class="text-3xl font-black text-gray-800 mb-3">恭喜获得!</h3>
+                            <p id="resultText" class="text-xl gradient-text font-bold mb-2">Baby Molly果色添香系列手机挂链碎片 ×5</p>
+                            <p class="text-gray-500 mb-8">来自MOLLY20周年的珍贵回忆</p>
+                            <div class="flex justify-center gap-4">
+                                <button id="continueBtn" class="gradient-primary px-8 py-3 rounded-full text-white font-bold text-lg">
+                                    <i class="fa fa-refresh mr-2"></i>继续抽取
+                                </button>
+                                <button id="shareBtn" class="bg-gray-200 hover:bg-gray-300 px-8 py-3 rounded-full text-gray-800 font-bold text-lg transition-all">
+                                    <i class="fa fa-share-alt mr-2"></i>分享好友
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 性格测试和分享故事 -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- 性格测试 -->
+                <div class="bg-white rounded-3xl shadow-2xl p-8 slide-in-left" style="transition-delay: 0.2s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 gradient-primary rounded-full flex items-center justify-center">
+                            <i class="fa fa-paint-brush text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-black text-gray-800">MOLLY性格测试</h3>
+                            <p class="text-gray-600 text-sm">看看你最像哪个MOLLY</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <p class="font-semibold text-gray-800 mb-3">1. 你最喜欢的颜色是?</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="quiz-option py-3 px-4 border-2 border-gray-200 rounded-xl text-gray-700 font-medium hover:border-pink-400 hover:bg-pink-50 transition-all text-left">
+                                    🟡 明亮的黄色
+                                </button>
+                                <button class="quiz-option py-3 px-4 border-2 border-gray-200 rounded-xl text-gray-700 font-medium hover:border-pink-400 hover:bg-pink-50 transition-all text-left">
+                                    🔵 冷静的蓝色
+                                </button>
+                                <button class="quiz-option py-3 px-4 border-2 border-gray-200 rounded-xl text-gray-700 font-medium hover:border-pink-400 hover:bg-pink-50 transition-all text-left">
+                                    🔴 热情的红色
+                                </button>
+                                <button class="quiz-option py-3 px-4 border-2 border-gray-200 rounded-xl text-gray-700 font-medium hover:border-pink-400 hover:bg-pink-50 transition-all text-left">
+                                    🟣 神秘的紫色
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <p class="font-semibold text-gray-800 mb-3">2. 你的性格更偏向于?</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="quiz-option py-3 px-4 border-2 border-gray-200 rounded-xl text-gray-700 font-medium hover:border-pink-400 hover:bg-pink-50 transition-all text-left">
+                                    🎨 创意十足
+                                </button>
+                                <button class="quiz-option py-3 px-4 border-2 border-gray-200 rounded-xl text-gray-700 font-medium hover:border-pink-400 hover:bg-pink-50 transition-all text-left">
+                                    🚀 冒险勇敢
+                                </button>
+                                <button class="quiz-option py-3 px-4 border-2 border-gray-200 rounded-xl text-gray-700 font-medium hover:border-pink-400 hover:bg-pink-50 transition-all text-left">
+                                    👑 自信独立
+                                </button>
+                                <button class="quiz-option py-3 px-4 border-2 border-gray-200 rounded-xl text-gray-700 font-medium hover:border-pink-400 hover:bg-pink-50 transition-all text-left">
+                                    🍭 纯真可爱
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-100">
+                        <button class="w-full gradient-primary py-4 rounded-xl text-white font-bold text-lg hover:opacity-90 transition-all">
+                            查看测试结果
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 分享故事 -->
+                <div class="bg-white rounded-3xl shadow-2xl p-8 slide-in-right" style="transition-delay: 0.3s;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-14 h-14 gradient-primary rounded-full flex items-center justify-center">
+                            <i class="fa fa-heart text-white text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-black text-gray-800">分享你的故事</h3>
+                            <p class="text-gray-600 text-sm">分享你与MOLLY的美好回忆</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <textarea class="w-full h-40 p-5 border-2 border-gray-200 rounded-2xl text-gray-800 focus:border-pink-400 focus:outline-none resize-none transition-all" placeholder="写下你与MOLLY的故事..."></textarea>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" class="p-4 border-2 border-gray-200 rounded-xl text-gray-800 focus:border-pink-400 focus:outline-none transition-all" placeholder="你的名字">
+                            <input type="text" class="p-4 border-2 border-gray-200 rounded-xl text-gray-800 focus:border-pink-400 focus:outline-none transition-all" placeholder="联系方式">
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <div class="w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center border-2 border-dashed border-gray-300 hover:border-pink-400 transition-all">
+                                    <i class="fa fa-camera text-gray-500 text-xl"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">上传照片 (可选)</span>
+                            </label>
+                            <input type="file" class="hidden" accept="image/*">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-100">
+                        <button class="w-full gradient-primary py-4 rounded-xl text-white font-bold text-lg hover:opacity-90 transition-all">
+                            <i class="fa fa-paper-plane mr-2"></i>提交分享
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-gray-900 text-white relative overflow-hidden">
+        <!-- 浮动装饰元素 -->
+        <div class="floating-decoration float-2" style="top:15%; left:3%; font-size:40px; color:#FF6B6B;">✨</div>
+        <div class="floating-decoration float-3" style="top:25%; right:5%; font-size:35px; color:#4ECDC4;">💌</div>
+        <div class="floating-decoration float-1" style="bottom:20%; left:5%; font-size:45px; color:#FF6B6B;">🌟</div>
+        <div class="floating-decoration float-2" style="bottom:30%; right:3%; font-size:38px; color:#4ECDC4;">💬</div>
+        
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="slide-in-left">
+                    <h2 class="text-4xl font-black mb-6">联系我们</h2>
+                    <p class="text-gray-400 text-lg mb-8">如有任何问题或合作意向，欢迎联系我们</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 gradient-primary rounded-full flex items-center justify-center mt-1">
+                                <i class="fa fa-map-marker text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg">地址</h4>
+                                <p class="text-gray-400">北京市朝阳区望京东园四区 13号楼 -4 至 33 层 101 内 A 座 36 层 3606 室</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 gradient-primary rounded-full flex items-center justify-center">
+                                <i class="fa fa-envelope text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg">邮箱</h4>
+                                <p class="text-gray-400">4000232233@POPMART.COM</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-pink-500 rounded-full flex items-center justify-center transition-all">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-pink-500 rounded-full flex items-center justify-center transition-all">
+                            <i class="fa fa-wechat text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-pink-500 rounded-full flex items-center justify-center transition-all">
+                            <i class="fa fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800 rounded-3xl p-8 slide-in-right" style="transition-delay: 0.1s;">
+                    <h3 class="text-2xl font-bold mb-6">留言咨询</h3>
+                    <form class="space-y-5">
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" class="w-full p-4 bg-gray-700 rounded-xl border-2 border-transparent focus:border-pink-500 focus:outline-none transition-all" placeholder="姓名" required>
+                            <input type="email" class="w-full p-4 bg-gray-700 rounded-xl border-2 border-transparent focus:border-pink-500 focus:outline-none transition-all" placeholder="邮箱" required>
+                        </div>
+                        <input type="text" class="w-full p-4 bg-gray-700 rounded-xl border-2 border-transparent focus:border-pink-500 focus:outline-none transition-all" placeholder="主题" required>
+                        <textarea class="w-full h-32 p-4 bg-gray-700 rounded-xl border-2 border-transparent focus:border-pink-500 focus:outline-none resize-none transition-all" placeholder="留言内容" required></textarea>
+                        <button type="submit" class="w-full gradient-primary py-4 rounded-xl text-white font-bold text-lg hover:opacity-90 transition-all">
+                            <i class="fa fa-paper-plane mr-2"></i>发送留言
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-950 text-gray-500 py-12 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <img src="20th/logo.png" alt="POP MART" class="h-14">
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6 text-sm">
+                    <a href="#" class="hover:text-pink-500 transition-colors">关于我们</a>
+                    <a href="#" class="hover:text-pink-500 transition-colors">隐私政策</a>
+                    <a href="#" class="hover:text-pink-500 transition-colors">服务条款</a>
+                    <a href="#" class="hover:text-pink-500 transition-colors">常见问题</a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-sm">
+                <p>COPYRIGHT © 泡泡玛特 POPMART.COM ALL RIGHTS RESERVED</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 任务中心弹窗 -->
+    <div id="task-popup" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-lg w-full mx-4 animate-zoom-in shadow-2xl">
+            <div class="text-center">
+                <div class="w-20 h-20 gradient-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fa fa-tasks text-white text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-black gradient-text mb-6">🎯 任务中心</h3>
+                <div class="mb-6 p-4 bg-gray-50 rounded-xl">
+                    <p class="text-sm text-gray-600">今日剩余抽盒次数: <span id="popupRemainingChances" class="font-bold text-pink-500 text-lg">5</span></p>
+                </div>
+                <div class="space-y-4 text-left mb-8">
+                    <div class="bg-gray-50 rounded-xl p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center">
+                            <i class="fa fa-calendar-check-o text-pink-500 text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold text-gray-800 text-sm">每日签到</p>
+                            <p class="text-xs text-gray-500">每天可获得1次免费抽盒机会</p>
+                        </div>
+                        <button id="task0Btn" class="gradient-primary text-white px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-90 transition-all">
+                            立即领取
+                        </button>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center">
+                            <i class="fa fa-share-alt text-teal-500 text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold text-gray-800 text-sm">分享好友</p>
+                            <p class="text-xs text-gray-500">分享给1位好友可获得额外抽盒机会</p>
+                        </div>
+                        <button id="task1Btn" class="gradient-primary text-white px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-90 transition-all">
+                            立即领取
+                        </button>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-4 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center">
+                            <i class="fa fa-pencil text-yellow-500 text-xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-semibold text-gray-800 text-sm">完成测试</p>
+                            <p class="text-xs text-gray-500">完成性格测试可获得额外抽盒机会</p>
+                        </div>
+                        <button id="task2Btn" class="gradient-primary text-white px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-90 transition-all">
+                            立即领取
+                        </button>
+                    </div>
+                </div>
+                <button class="gradient-primary px-8 py-3 rounded-full text-white font-bold text-sm" onclick="closeTaskPopup()">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 活动规则弹窗 -->
+    <div id="rule-popup" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-lg w-full mx-4 animate-zoom-in shadow-2xl">
+            <div class="text-center">
+                <div class="w-20 h-20 gradient-primary rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fa fa-info-circle text-white text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-black gradient-text mb-6">📋 活动规则</h3>
+                <div class="text-left space-y-3 mb-8">
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 gradient-primary rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 mt-0.5">1</span>
+                        <div>
+                            <p class="font-semibold text-gray-800 text-sm">每日抽奖次数</p>
+                            <p class="text-gray-600 text-xs">每日可获得5次免费抽盒机会</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 gradient-primary rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 mt-0.5">2</span>
+                        <div>
+                            <p class="font-semibold text-gray-800 text-sm">任务获取次数</p>
+                            <p class="text-gray-600 text-xs">每完成1个任务可额外获得1次抽盒机会，每个任务每日限完成1次</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 gradient-primary rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 mt-0.5">3</span>
+                        <div>
+                            <p class="font-semibold text-gray-800 text-sm">成品中奖概率</p>
+                            <p class="text-gray-600 text-xs">0.1%概率获得成品奖品</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 gradient-primary rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 mt-0.5">4</span>
+                        <div>
+                            <p class="font-semibold text-gray-800 text-sm">实物库存</p>
+                            <p class="text-gray-600 text-xs">每个实物奖品限量10件，先到先得</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 gradient-primary rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 mt-0.5">5</span>
+                        <div>
+                            <p class="font-semibold text-gray-800 text-sm">碎片奖励等级</p>
+                            <p class="text-gray-600 text-xs">碎片奖励：25/20/15/10/5个，概率递增</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 gradient-primary rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 mt-0.5">6</span>
+                        <div>
+                            <p class="font-semibold text-gray-800 text-sm">兑换条件</p>
+                            <p class="text-gray-600 text-xs">每个成品需要500个对应产品的碎片兑换</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="w-6 h-6 gradient-primary rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 mt-0.5">7</span>
+                        <div>
+                            <p class="font-semibold text-gray-800 text-sm">最终解释权</p>
+                            <p class="text-gray-600 text-xs">活动最终解释权归POP MART所有</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="gradient-primary px-8 py-3 rounded-full text-white font-bold text-sm" onclick="closeRulePopup()">
+                    关闭
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 实物兑换表单弹窗 -->
+    <div id="exchange-form-popup" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-lg w-full mx-4 animate-zoom-in shadow-2xl">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa fa-truck text-white text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-black gradient-text">实物兑换</h3>
+                <p class="text-gray-600 text-sm mt-2">请填写您的收货信息</p>
+            </div>
+            
+            <form id="exchange-form" class="space-y-5">
+                <div>
+                    <label class="block text-gray-700 font-semibold text-sm mb-2">联系人姓名</label>
+                    <input type="text" id="receiver-name" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-pink-500 focus:outline-none transition-all" placeholder="请输入姓名" required>
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 font-semibold text-sm mb-2">联系电话</label>
+                    <input type="tel" id="receiver-phone" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-pink-500 focus:outline-none transition-all" placeholder="请输入手机号" required>
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 font-semibold text-sm mb-2">收货地址</label>
+                    <textarea id="receiver-address" rows="3" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-pink-500 focus:outline-none transition-all resize-none" placeholder="请输入详细收货地址" required></textarea>
+                </div>
+                
+                <div class="flex gap-4 pt-2">
+                    <button type="button" class="flex-1 bg-gray-200 hover:bg-gray-300 px-6 py-3 rounded-full text-gray-700 font-bold text-sm transition-all" onclick="closeExchangeForm()">
+                        取消
+                    </button>
+                    <button type="submit" class="flex-1 gradient-primary px-6 py-3 rounded-full text-white font-bold text-sm transition-all hover:opacity-90">
+                        提交信息
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 自定义提示弹窗 -->
+    <div id="custom-alert" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 animate-zoom-in shadow-2xl text-center">
+            <div class="w-16 h-16 gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa fa-info-circle text-white text-3xl"></i>
+            </div>
+            <p id="custom-alert-text" class="text-gray-800 text-lg mb-6"></p>
+            <button class="gradient-primary px-8 py-3 rounded-full text-white font-bold text-sm" onclick="closeCustomAlert()">
+                知道了
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 开屏页
+        const splash = document.getElementById('splash');
+        const enterBtn = document.getElementById('enterBtn');
+        
+        if (enterBtn) {
+            enterBtn.addEventListener('click', () => {
+                splash.style.transition = 'opacity 0.5s ease';
+                splash.style.opacity = '0';
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                }, 500);
+            });
+        }
+
+        // 背景音乐
+        const bgm = document.getElementById('bgm');
+        const bgmIcon = document.getElementById('bgmIcon');
+        const bgmControl = document.getElementById('bgmControl');
+        let isPlaying = false;
+
+        if (bgmControl) {
+            bgmControl.addEventListener('click', () => {
+                if (isPlaying) {
+                    bgm.pause();
+                    bgmIcon.className = 'fa fa-music text-pink-500 text-2xl';
+                } else {
+                    bgm.play();
+                    bgmIcon.className = 'fa fa-music text-pink-500 text-2xl';
+                    bgmIcon.style.animation = 'spin 1s linear infinite';
+                }
+                isPlaying = !isPlaying;
+            });
+        }
+
+        // 导航高亮
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('nav-active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('nav-active');
+                }
+            });
+        });
+
+        // 游戏逻辑
+        const drawBtn = document.getElementById('drawBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const gameMain = document.getElementById('game-main');
+        const gameResult = document.getElementById('game-result');
+        const resultImage = document.getElementById('resultImage');
+        const resultText = document.getElementById('resultText');
+        const resultTitle = document.getElementById('resultTitle');
+        const resultContainer = document.getElementById('resultContainer');
+        const remainingChancesEl = document.getElementById('remainingChances');
+        const popupRemainingChancesEl = document.getElementById('popupRemainingChances');
+
+        // 每日抽奖次数（默认5次）
+        let remainingChances = 5;
+
+        // 任务完成状态（每个任务每日限完成1次）
+        const taskCompleted = [false, false, false];
+
+        // 每个产品的碎片数量
+        const fragmentCounts = [0, 0, 0, 0, 0];
+
+        // 每个产品的库存（默认10件）
+        const stockCounts = [10, 10, 10, 10, 10];
+
+        // boxes文件夹下的5个图片数据
+        const boxItems = [
+            { name: 'Baby Molly果色添香系列手机挂链', shortName: 'Baby Molly果色添香', src: 'boxes/Baby Molly果色添香系列手机挂链.png' },
+            { name: 'MOLLY Daily Look系列卡套挂件', shortName: 'MOLLY Daily Look', src: 'boxes/MOLLY Daily Look系列卡套挂件.png' },
+            { name: 'MOLLY20周年纪念收藏册', shortName: 'MOLLY20周年收藏册', src: 'boxes/MOLLY20周年纪念收藏册.png' },
+            { name: 'Molly积极入冬指南系列MINI包', shortName: '积极入冬指南MINI包', src: 'boxes/Molly积极入冬指南系列MINI包.png' },
+            { name: '耳机Baby Molly喵趣横生系列耳机包', shortName: '喵趣横生耳机包', src: 'boxes/耳机Baby Molly喵趣横生系列耳机包.png' }
+        ];
+
+        // 碎片奖励配置
+        const fragmentRewards = [
+            { amount: 25, weight: 5 },  // 25个碎片 - 5%概率
+            { amount: 20, weight: 15 }, // 20个碎片 - 15%概率
+            { amount: 15, weight: 25 }, // 15个碎片 - 25%概率
+            { amount: 10, weight: 30 }, // 10个碎片 - 30%概率
+            { amount: 5, weight: 25 }   // 5个碎片 - 25%概率
+        ];
+
+        // 概率抽奖函数
+        function weightedRandom(items) {
+            const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
+            let random = Math.random() * totalWeight;
+            
+            for (let item of items) {
+                if (random < item.weight) {
+                    return item;
+                }
+                random -= item.weight;
+            }
+            return items[items.length - 1];
+        }
+
+        // 更新抽奖次数显示
+        function updateChancesDisplay() {
+            if (remainingChancesEl) {
+                remainingChancesEl.textContent = remainingChances;
+            }
+            if (popupRemainingChancesEl) {
+                popupRemainingChancesEl.textContent = remainingChances;
+            }
+            
+            // 如果没有抽奖次数，禁用按钮
+            if (drawBtn) {
+                if (remainingChances <= 0) {
+                    drawBtn.className = 'bg-gray-300 text-gray-500 px-10 py-4 rounded-full font-bold text-xl cursor-not-allowed';
+                } else {
+                    drawBtn.className = 'gradient-primary px-10 py-4 rounded-full text-white font-bold text-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all cursor-pointer';
+                }
+            }
+        }
+
+        // 更新碎片显示和按钮状态
+        function updateFragmentDisplay() {
+            for (let i = 0; i < 5; i++) {
+                const fragEl = document.getElementById('frag' + i);
+                const stockEl = document.getElementById('stock' + i);
+                const exchangeBtn = document.getElementById('exchange' + i);
+                if (fragEl) {
+                    fragEl.textContent = '当前碎片: ' + fragmentCounts[i] + ' / 500';
+                }
+                if (stockEl) {
+                    stockEl.textContent = '库存: ' + stockCounts[i] + ' / 10';
+                }
+                if (exchangeBtn) {
+                    if (fragmentCounts[i] >= 500 && stockCounts[i] > 0) {
+                        exchangeBtn.className = 'gradient-primary text-white px-4 py-2 rounded-full text-xs font-bold cursor-pointer hover:opacity-90';
+                        exchangeBtn.textContent = '立即兑换';
+                    } else if (stockCounts[i] <= 0) {
+                        exchangeBtn.className = 'bg-gray-300 text-gray-500 px-4 py-2 rounded-full text-xs font-bold cursor-not-allowed';
+                        exchangeBtn.textContent = '库存不足';
+                    } else {
+                        exchangeBtn.className = 'bg-gray-300 text-gray-500 px-4 py-2 rounded-full text-xs font-bold cursor-not-allowed';
+                        exchangeBtn.textContent = '碎片不足';
+                    }
+                }
+            }
+        }
+
+        // 更新任务按钮状态
+        function updateTaskButtons() {
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById('task' + i + 'Btn');
+                if (btn) {
+                    if (taskCompleted[i]) {
+                        btn.className = 'bg-gray-300 text-gray-500 px-4 py-1.5 rounded-full text-xs font-bold cursor-not-allowed';
+                        btn.textContent = '已完成';
+                    } else {
+                        btn.className = 'gradient-primary text-white px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer hover:opacity-90 transition-all';
+                        btn.textContent = '立即领取';
+                    }
+                }
+            }
+        }
+
+        // 兑换按钮点击事件
+        function setupExchangeButtons() {
+            for (let i = 0; i < 5; i++) {
+                const btn = document.getElementById('exchange' + i);
+                if (btn) {
+                    btn.addEventListener('click', () => {
+                        if (fragmentCounts[i] >= 500 && stockCounts[i] > 0) {
+                            fragmentCounts[i] -= 500;
+                            stockCounts[i] -= 1;
+                            updateFragmentDisplay();
+                            showCustomAlert('🎉 恭喜兑换成功！获得' + boxItems[i].name + '！');
+                        }
+                    });
+                }
+            }
+        }
+
+        // 任务按钮点击事件
+        function setupTaskButtons() {
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById('task' + i + 'Btn');
+                if (btn) {
+                    btn.addEventListener('click', () => {
+                        if (!taskCompleted[i]) {
+                            taskCompleted[i] = true;
+                            remainingChances += 1;
+                            updateChancesDisplay();
+                            updateTaskButtons();
+                            showCustomAlert('🎉 任务完成！获得1次额外抽盒机会！');
+                        }
+                    });
+                }
+            }
+        }
+
+        setupExchangeButtons();
+        setupTaskButtons();
+        updateFragmentDisplay();
+        updateChancesDisplay();
+        updateTaskButtons();
+
+        if (drawBtn) {
+            drawBtn.addEventListener('click', () => {
+                // 检查是否还有抽奖次数
+                if (remainingChances <= 0) {
+                    showCustomAlert('今日抽奖次数已用完！请完成任务获取额外次数或明天再来~');
+                    return;
+                }
+                
+                // 扣除抽奖次数
+                remainingChances -= 1;
+                updateChancesDisplay();
+                
+                const randomValue = Math.random();
+                
+                if (randomValue < 0.001) {
+                    // 0.1%概率获得成品奖品
+                    const randomIndex = Math.floor(Math.random() * boxItems.length);
+                    
+                    // 检查库存
+                    if (stockCounts[randomIndex] > 0) {
+                        const selectedItem = boxItems[randomIndex];
+                        stockCounts[randomIndex] -= 1;
+                        updateFragmentDisplay();
+                        
+                        resultImage.src = selectedItem.src;
+                        resultTitle.textContent = '🎉 超级幸运！';
+                        resultText.textContent = selectedItem.name + ' 成品 *1';
+                        resultContainer.classList.add('from-yellow-400');
+                        resultContainer.classList.add('ring-4');
+                        resultContainer.classList.add('ring-yellow-300');
+                    } else {
+                        // 库存不足，给碎片代替
+                        const reward = weightedRandom(fragmentRewards);
+                        const selectedItem = boxItems[randomIndex];
+                        resultImage.src = selectedItem.src;
+                        resultTitle.textContent = '恭喜获得!';
+                        resultText.textContent = selectedItem.shortName + ' 碎片 ×' + reward.amount;
+                        resultContainer.classList.remove('from-yellow-400', 'ring-4', 'ring-yellow-300');
+                        
+                        fragmentCounts[randomIndex] += reward.amount;
+                        updateFragmentDisplay();
+                    }
+                } else {
+                    // 99.9%概率获得碎片
+                    const reward = weightedRandom(fragmentRewards);
+                    const randomIndex = Math.floor(Math.random() * boxItems.length);
+                    const selectedItem = boxItems[randomIndex];
+                    resultImage.src = selectedItem.src;
+                    resultTitle.textContent = '恭喜获得!';
+                    resultText.textContent = selectedItem.shortName + ' 碎片 ×' + reward.amount;
+                    resultContainer.classList.remove('from-yellow-400', 'ring-4', 'ring-yellow-300');
+                    
+                    // 增加对应产品的碎片数量
+                    fragmentCounts[randomIndex] += reward.amount;
+                    updateFragmentDisplay();
+                }
+                
+                gameMain.classList.remove('active');
+                gameResult.classList.add('active');
+            });
+        }
+
+        if (continueBtn) {
+            continueBtn.addEventListener('click', () => {
+                gameResult.classList.remove('active');
+                gameMain.classList.add('active');
+            });
+        }
+
+        // 任务中心、活动规则、实物兑换按钮点击
+        const taskBtn = document.getElementById('taskBtn');
+        const ruleBtn = document.getElementById('ruleBtn');
+        const exchangeFormBtn = document.getElementById('exchangeFormBtn');
+        const taskPopup = document.getElementById('task-popup');
+        const rulePopup = document.getElementById('rule-popup');
+        const exchangeFormPopup = document.getElementById('exchange-form-popup');
+        const exchangeForm = document.getElementById('exchange-form');
+
+        if (taskBtn) {
+            taskBtn.addEventListener('click', () => {
+                taskPopup.classList.remove('hidden');
+            });
+        }
+
+        if (ruleBtn) {
+            ruleBtn.addEventListener('click', () => {
+                rulePopup.classList.remove('hidden');
+            });
+        }
+
+        if (exchangeFormBtn) {
+            exchangeFormBtn.addEventListener('click', () => {
+                exchangeFormPopup.classList.remove('hidden');
+            });
+        }
+
+        // 关闭弹窗函数
+        function closeTaskPopup() {
+            taskPopup.classList.add('hidden');
+        }
+
+        function closeRulePopup() {
+            rulePopup.classList.add('hidden');
+        }
+
+        function closeExchangeForm() {
+            exchangeFormPopup.classList.add('hidden');
+            if (exchangeForm) {
+                exchangeForm.reset();
+            }
+        }
+
+        // 表单提交处理
+        if (exchangeForm) {
+            exchangeForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('receiver-name')?.value;
+                const phone = document.getElementById('receiver-phone')?.value;
+                const address = document.getElementById('receiver-address')?.value;
+                
+                if (name && phone && address) {
+                    closeExchangeForm();
+                    showCustomAlert('🎉 提交成功！我们会尽快联系您安排发货~');
+                }
+            });
+        }
+
+        // 自定义提示弹窗
+        const customAlert = document.getElementById('custom-alert');
+        const customAlertText = document.getElementById('custom-alert-text');
+
+        function showCustomAlert(text) {
+            if (customAlertText) {
+                customAlertText.textContent = text;
+            }
+            if (customAlert) {
+                customAlert.classList.remove('hidden');
+            }
+        }
+
+        function closeCustomAlert() {
+            if (customAlert) {
+                customAlert.classList.add('hidden');
+            }
+        }
+
+        // 点击弹窗外部关闭
+        if (taskPopup) {
+            taskPopup.addEventListener('click', (e) => {
+                if (e.target === taskPopup) {
+                    closeTaskPopup();
+                }
+            });
+        }
+
+        if (rulePopup) {
+            rulePopup.addEventListener('click', (e) => {
+                if (e.target === rulePopup) {
+                    closeRulePopup();
+                }
+            });
+        }
+
+        if (customAlert) {
+            customAlert.addEventListener('click', (e) => {
+                if (e.target === customAlert) {
+                    closeCustomAlert();
+                }
+            });
+        }
+
+        if (exchangeFormPopup) {
+            exchangeFormPopup.addEventListener('click', (e) => {
+                if (e.target === exchangeFormPopup) {
+                    closeExchangeForm();
+                }
+            });
+        }
+
+        // 性格测试选项交互
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        quizOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                const siblings = option.parentElement.querySelectorAll('.quiz-option');
+                siblings.forEach(s => {
+                    s.classList.remove('border-pink-500', 'bg-pink-100');
+                    s.classList.add('border-gray-200');
+                });
+                option.classList.remove('border-gray-200');
+                option.classList.add('border-pink-500', 'bg-pink-100');
+            });
+        });
+
+        // 分享弹窗
+        const shareBtn = document.getElementById('shareBtn');
+        if (shareBtn) {
+            shareBtn.addEventListener('click', () => {
+                showCustomAlert('分享功能开发中...');
+            });
+        }
+
+        // 图片轮播功能
+        const boxCarousel = document.getElementById('boxCarousel');
+        if (boxCarousel) {
+            let currentIndex = 0;
+            const images = boxCarousel.querySelectorAll('img');
+            const totalImages = images.length;
+            
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % totalImages;
+                boxCarousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+                boxCarousel.style.transition = 'transform 0.5s ease-in-out';
+            }, 2000);
+        }
+
+        // 滚动动画检测
+        function handleScrollAnimation() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll, .slide-in-left, .slide-in-right, .scale-in');
+            
+            animatedElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // 初始化
+        window.addEventListener('scroll', handleScrollAnimation);
+        window.addEventListener('load', handleScrollAnimation);
+        handleScrollAnimation();
+    </script>
+</body>
+</html>
